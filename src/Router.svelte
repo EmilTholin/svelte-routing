@@ -111,6 +111,8 @@
         // The topmost Router in the tree is responsible for updating
         // the location store and supplying it through context.
         onMount(() => {
+            location.set(history.location);
+
             const unlisten = history.listen((event) => {
                 preserveScroll = event.preserveScroll || false;
                 location.set(event.location);
